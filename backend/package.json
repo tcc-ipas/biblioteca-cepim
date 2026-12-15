@@ -1,0 +1,25 @@
+{
+  "name": "biblioteca-cepim-backend",
+  "version": "1.0.0",
+  "description": "Backend seguro Node.js + PostgreSQL da Biblioteca CEPIM",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "db:init": "node src/db/init.js",
+    "db:seed": "node src/db/seed.js",
+    "test:security": "node tests/security-audit.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0",
+    "pg": "^8.13.3",
+    "zod": "^4.6.7"
+  }
+}

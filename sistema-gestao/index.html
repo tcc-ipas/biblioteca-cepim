@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3267c8">
+  <meta name="description" content="Interface do Sistema de Gestão Web da Biblioteca CEPIM.">
+  <title>Biblioteca CEPIM | Gestão</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/complemento.css">
+</head>
+<body>
+<div class="estrutura-aplicacao">
+  <aside class="barra-lateral" id="barraLateral">
+    <a class="identidade" href="#" data-aba="visao-geral">
+      <span class="icone-identidade">▤</span><span><b>CEPIM<span>.</span></b><small>BIBLIOTECA DIGITAL</small></span>
+    </a>
+    <div class="espaco-biblioteca"><i></i> Espaço da biblioteca <span>⌄</span></div>
+    <p class="rotulo-navegacao">PRINCIPAL</p>
+    <nav class="lista-navegacao" aria-label="Navegação principal">
+      <button class="item-navegacao ativo" data-aba="visao-geral"><span>▦</span>Visão geral</button>
+      <button class="item-navegacao" data-aba="livros"><span>▤</span>Livros</button>
+      <button class="item-navegacao" data-aba="categorias"><span>▧</span>Categorias</button>
+      <button class="item-navegacao" data-aba="autores"><span>✎</span>Autores</button>
+      <p class="rotulo-navegacao separado">CIRCULAÇÃO</p>
+      <button class="item-navegacao" data-aba="leitores"><span>♙</span>Leitores</button>
+      <button class="item-navegacao" data-aba="emprestimos"><span>⇄</span>Empréstimos</button>
+      <button class="item-navegacao" data-aba="devolucoes"><span>↶</span>Devoluções</button>
+      <button class="item-navegacao" data-aba="reservas"><span>▣</span>Reservas</button>
+      <button class="item-navegacao" data-aba="atrasos"><span>◷</span>Atrasos</button>
+      <p class="rotulo-navegacao separado">ANÁLISE</p>
+      <button class="item-navegacao" data-aba="relatorios"><span>▥</span>Relatórios</button>
+    </nav>
+    <div class="rodape-lateral">
+      <button class="ligacao-portal" data-aba="catalogo"><span>▤</span> Área dos leitores <b>↗</b></button>
+      <a class="ligacao-portal portal-externo-link" id="linkPortalExterno" href="http://127.0.0.1:3002" target="_blank" rel="noopener noreferrer">
+        <span>↗</span> Site dos leitores <b>↗</b>
+      </a>
+      <div class="nota-lateral"><span class="icone-pequeno">▤</span> Conhecimento que transforma.</div>
+    </div>
+  </aside>
+
+  <div class="estrutura-principal">
+    <header class="barra-superior">
+      <div class="caminho-navegacao"><button class="menu-movel" id="alternarMenu" aria-label="Abrir navegação">☰</button><span>Biblioteca</span><b>›</b><strong id="tituloCaminho">Visão geral</strong></div>
+      <div class="acoes-superiores">
+        <button class="atalho-pesquisa" data-aba="catalogo">⌕ <span>Pesquisar no catálogo...</span><kbd>⌕</kbd></button>
+        <button class="botao-icone" id="botaoNotificacoes" aria-label="Notificações de segurança" title="Alertas de segurança">♧</button><i class="divisor-superior"></i>
+        <button class="botao-perfil" data-aba="conta"><span class="avatar-perfil" id="avatarPerfil">CE</span><span><b id="nomePerfilTopo">Minha conta</b><small id="cargoPerfilTopo">Biblioteca CEPIM</small></span><span>⌄</span></button>
+      </div>
+    </header>
+
+    <main class="conteudo-principal">
+      <div class="alerta-seguranca-barra oculto" id="barraAlertaSeguranca">
+        <div>
+          <strong>Alerta de segurança detetado</strong>
+          <span id="textoAlertaSeguranca"></span>
+        </div>
+        <button class="botao-secundario" type="button" id="btnReconhecerAlerta">Marcar como lido</button>
+      </div>
+
+      <section class="painel-aba ativo" id="aba-visao-geral">
+        <div class="cabecalho-pagina"><div><div class="texto-destaque">PAINEL DA BIBLIOTECA</div><h1>Visão geral<span>.</span></h1><p>Um novo dia para partilhar conhecimento.</p></div><div class="acoes-cabecalho"><span class="etiqueta-data">▦ <span id="dataAtual"></span></span><button class="botao-principal" data-aba="emprestimos">＋ Novo empréstimo</button></div></div>
+        <section class="faixa-boas-vindas">
+          <div class="texto-faixa"><div class="chamada-faixa">✦ CADA LIVRO, UMA NOVA POSSIBILIDADE</div><h2>Conhecimento que conecta.<br>Uma biblioteca que transforma.</h2><p>Organize o acervo, aproxime leitores e faça cada história chegar mais longe.</p><button class="ligacao-faixa" data-aba="catalogo">Explorar o catálogo <span>→</span></button></div>
+          <div class="ilustracao-faixa" aria-hidden="true"><div class="orbita"></div><div class="livro livro-a"><b>LER É<br>DESCOBRIR</b><small>CEPIM</small></div><div class="livro livro-b"><b>O MUNDO<br>EM PÁGINAS</b><small>BIBLIOTECA</small></div><div class="nota-flutuante">▤ <span>O próximo capítulo<br><b>começa aqui.</b></span></div><span class="brilho">✦</span></div>
+        </section>
+        <div class="grelha-indicadores">
+          <article class="cartao-indicador"><div>Total de exemplares <span class="icone-indicador azul">▤</span></div><strong id="kpiTotalExemplares">—</strong><small id="kpiSubTitulos">A carregar acervo...</small></article>
+          <article class="cartao-indicador"><div>Livros emprestados <span class="icone-indicador violeta">⇄</span></div><strong id="kpiEmprestados">—</strong><small id="kpiSubEmprestados">Circulação atual</small></article>
+          <article class="cartao-indicador"><div>Leitores registados <span class="icone-indicador rosa">♙</span></div><strong id="kpiLeitores">—</strong><small id="kpiSubLeitores">Contas ativas</small></article>
+          <article class="cartao-indicador"><div>Empréstimos atrasados <span class="icone-indicador ambar">◷</span></div><strong id="kpiAtrasados">—</strong><small id="kpiSubAtrasados">Devoluções pendentes</small></article>
+        </div>
+        <div class="grelha-painel">
+          <section class="painel"><div class="cabecalho-painel"><div><h2>Movimento da biblioteca</h2><p>Empréstimos e devoluções registados</p></div><span class="etiqueta-suave">Últimos 6 meses</span></div><div id="graficoMovimento" class="espaco-grafico"><span>▥</span><b>A carregar dados...</b><small>Ligado ao servidor PostgreSQL.</small></div></section>
+          <section class="painel"><div class="cabecalho-painel"><div><h2>Estado do acervo</h2><p>Disponibilidade dos exemplares</p></div><span class="icone-discreto">◉</span></div><div class="grafico-circular" id="graficoCircular"><span><span id="valorDisponiveisCircular">—</span><small>disponíveis</small></span></div><div class="legenda"><span id="legendaDisponiveis">● Disponíveis</span><span id="legendaEmprestados">● Emprestados</span></div></section>
+        </div>
+      </section>
+
+      <section class="painel-aba" id="aba-catalogo">
+        <div class="cabecalho-pagina">
+          <div><div class="texto-destaque">ÁREA DOS LEITORES</div><h1>Catálogo<span>.</span></h1><p>Consulte o acervo da Biblioteca CEPIM.</p></div>
+          <a class="botao-principal" id="btnAbrirPortalLeitores" href="http://127.0.0.1:3002" target="_blank" rel="noopener noreferrer">↗ Abrir Site dos Leitores</a>
+        </div>
+        <div class="painel barra-filtros">
+          <label>⌕ <input type="search" id="filtroCatalogoTexto" placeholder="Título, autor, categoria ou ISBN"></label>
+          <select id="filtroCatalogoCategoria"><option value="">Todas as categorias</option></select>
+        </div>
+        <div id="conteudoCatalogo" class="grelha-catalogo"></div>
+      </section>
+
+      <section class="painel-aba" id="aba-conta"></section>
+      <section class="painel-aba" id="aba-livros"></section>
+      <section class="painel-aba" id="aba-categorias"></section>
+      <section class="painel-aba" id="aba-autores"></section>
+      <section class="painel-aba" id="aba-leitores"></section>
+      <section class="painel-aba" id="aba-emprestimos"></section>
+      <section class="painel-aba" id="aba-devolucoes"></section>
+      <section class="painel-aba" id="aba-reservas"></section>
+      <section class="painel-aba" id="aba-atrasos"></section>
+      <section class="painel-aba" id="aba-relatorios"></section>
+    </main>
+    <footer class="rodape"><span>© <span id="anoAtual"></span> Biblioteca CEPIM</span><span>Um novo capítulo na gestão do conhecimento.</span><span class="estado-rodape online" id="estadoServidor"><i></i> Ligado ao servidor seguro</span></footer>
+  </div>
+</div>
+
+<!-- Overlay de login administrativo -->
+<div class="overlay-autenticacao" id="overlayLoginGestao">
+  <div class="cartao-autenticacao">
+    <div class="identidade">
+      <span class="icone-identidade">▤</span><span><b>CEPIM<span>.</span></b><small>ÁREA RESTRITA DE GESTÃO</small></span>
+    </div>
+    <h2>Iniciar sessão</h2>
+    <p>Área protegida para administradores e bibliotecários da Biblioteca CEPIM.</p>
+    <div class="erro-form oculto" id="erroLoginGestao"></div>
+    <form id="formLoginGestao">
+      <div class="grupo-campo">
+        <label for="loginEmail">E-mail institucional</label>
+        <input type="email" id="loginEmail" required autocomplete="username" placeholder="bibliotecaria@cepim.ao">
+      </div>
+      <div class="grupo-campo">
+        <label for="loginSenha">Palavra-passe</label>
+        <input type="password" id="loginSenha" required autocomplete="current-password" placeholder="••••••••">
+      </div>
+      <button type="submit" class="botao-principal" style="width:100%">Entrar no sistema</button>
+    </form>
+  </div>
+</div>
+
+<!-- Modal genérico para formulários -->
+<div class="modal-cepim oculto" id="modalCepim" role="dialog" aria-modal="true">
+  <div class="modal-caixa">
+    <div class="modal-topo">
+      <h3 id="modalTitulo">Registo</h3>
+      <button type="button" class="botao-secundario" id="modalFechar">✕ Fechar</button>
+    </div>
+    <div id="modalCorpo"></div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="js/api.js"></script>
+<script src="js/navegacao.js"></script>
+</body>
+</html>

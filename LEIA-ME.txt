@@ -1,0 +1,15 @@
+BIBLIOTECA CEPIM — ATUALIZAÇÃO VISUAL
+
+Paleta de cores:
+- Rosa: cor principal da identidade visual, botões e destaques.
+- Azul: cor secundária para elementos de apoio e ilustrações.
+- Branco: fundo principal e cartões.
+
+Estrutura:
+- index.html — estrutura e abas da interface.
+- css/estilos.css — estilos e adaptação a ecrãs móveis.
+- js/navegacao.js — navegação entre abas.
+- vercel.json — configuração de publicação.
+
+Para atualizar, extraia o ZIP e substitua os ficheiros correspondentes no repositório GitHub.
+Esta versão é uma interface estática, sem base de dados e sem dependências da Lovable, React ou Node.js.

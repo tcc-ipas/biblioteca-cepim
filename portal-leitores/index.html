@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3267c8">
+  <meta name="description" content="Portal dos Leitores da Biblioteca CEPIM — Consulte livros disponíveis, faça empréstimos e acompanhe as suas leituras.">
+  <title>Biblioteca CEPIM | Portal dos Leitores</title>
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+<div class="portal-shell">
+  <header class="barra-superior">
+    <div class="topo-conteudo">
+      <a class="identidade" href="#" data-secao="catalogo">
+        <span class="icone-identidade">▤</span>
+        <span><b>CEPIM<span>.</span></b><small>PORTAL DOS LEITORES</small></span>
+      </a>
+
+      <nav class="nav-portal" aria-label="Navegação do portal">
+        <button class="nav-link ativo" type="button" data-secao="catalogo">Catálogo</button>
+        <button class="nav-link" type="button" data-secao="meus-emprestimos">Meus empréstimos</button>
+        <button class="nav-link" type="button" data-secao="minha-conta">Minha conta</button>
+      </nav>
+
+      <div class="acoes-superiores" id="acoesAuthTopo">
+        <button class="botao-secundario" type="button" id="btnAbrirLogin">Entrar</button>
+        <button class="botao-principal" type="button" id="btnAbrirRegisto">Criar conta</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="conteudo-principal">
+    <div class="alerta-seguranca-barra oculto" id="barraAlertaSeguranca">
+      <div>
+        <strong>Aviso de segurança na sua conta</strong>
+        <span id="textoAlertaSeguranca"></span>
+      </div>
+      <button class="botao-secundario" type="button" id="btnReconhecerAlerta">Compreendido</button>
+    </div>
+
+    <section class="secao-portal ativo" id="secao-catalogo">
+      <section class="faixa-boas-vindas">
+        <div class="texto-faixa">
+          <div class="chamada-faixa">✦ ACERVO DIGITAL &amp; EMPRÉSTIMOS ONLINE</div>
+          <h2>Explore o catálogo.<br>Leve o próximo capítulo consigo.</h2>
+          <p>Consulte em tempo real os livros disponíveis na Biblioteca CEPIM, solicite empréstimos em segundos e acompanhe as suas devoluções.</p>
+          <div class="faixa-acoes">
+            <a class="ligacao-faixa" href="#listaLivros">Ver livros disponíveis <span>→</span></a>
+            <span class="etiqueta-suave" id="resumoDisponibilidade">A carregar acervo...</span>
+          </div>
+        </div>
+        <div class="ilustracao-faixa" aria-hidden="true">
+          <div class="orbita"></div>
+          <div class="livro livro-a"><b>LER É<br>DESCOBRIR</b><small>CEPIM</small></div>
+          <div class="livro livro-b"><b>O MUNDO<br>EM PÁGINAS</b><small>BIBLIOTECA</small></div>
+          <div class="nota-flutuante">▤ <span>Leitura partilhada<br><b>em todo o lugar.</b></span></div>
+          <span class="brilho">✦</span>
+        </div>
+      </section>
+
+      <div class="painel barra-filtros" id="listaLivros">
+        <label>⌕ <input type="search" id="filtroTexto" placeholder="Pesquisar por título, autor, categoria ou ISBN..."></label>
+        <select id="filtroCategoria"><option value="">Todas as categorias</option></select>
+        <select id="filtroEstado">
+          <option value="">Todos os estados</option>
+          <option value="disponivel">Apenas disponíveis</option>
+          <option value="emprestado">Emprestados</option>
+        </select>
+      </div>
+
+      <div class="grelha-catalogo" id="grelhaLivros"></div>
+    </section>
+
+    <section class="secao-portal" id="secao-meus-emprestimos">
+      <div class="cabecalho-pagina">
+        <div>
+          <div class="texto-destaque">ÁREA PESSOAL</div>
+          <h1>Meus empréstimos<span>.</span></h1>
+          <p>Cada leitor visualiza exclusivamente os seus próprios empréstimos e reservas.</p>
+        </div>
+      </div>
+      <div id="conteudoMeusEmprestimos"></div>
+    </section>
+
+    <section class="secao-portal" id="secao-minha-conta">
+      <div class="cabecalho-pagina">
+        <div>
+          <div class="texto-destaque">SEGURANÇA &amp; PERFIL</div>
+          <h1>Minha conta<span>.</span></h1>
+          <p>Gira a sua palavra-passe e consulte o histórico de acessos à sua conta.</p>
+        </div>
+      </div>
+      <div id="conteudoMinhaConta"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <span>© <span id="anoAtual"></span> Biblioteca CEPIM · Portal dos Leitores</span>
+    <span>Ligação direta e segura ao acervo da biblioteca.</span>
+    <span class="estado-rodape"><i></i> Catálogo em tempo real</span>
+  </footer>
+</div>
+
+<!-- Modal genérico (Detalhes do Livro / Autenticação / Redefinição de senha) -->
+<div class="modal-cepim oculto" id="modalPortal" role="dialog" aria-modal="true">
+  <div class="modal-caixa">
+    <div class="modal-topo">
+      <h3 id="modalPortalTitulo">Biblioteca CEPIM</h3>
+      <button type="button" class="botao-secundario" id="modalPortalFechar">✕ Fechar</button>
+    </div>
+    <div id="modalPortalCorpo"></div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="js/api.js"></script>
+<script src="js/portal.js"></script>
+</body>
+</html>

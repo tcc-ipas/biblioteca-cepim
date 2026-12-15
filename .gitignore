@@ -1,0 +1,17 @@
+# Ambiente e segredos (nunca versionar!)
+.env
+*.env
+!.env.example
+backend/.env
+
+# Dependências e logs
+node_modules/
+npm-debug.log*
+*.log
+
+# Uploads locais
+backend/uploads/
+
+# Sistema
+.DS_Store
+Thumbs.db
