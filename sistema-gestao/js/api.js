@@ -6,7 +6,11 @@
 
 const API_BASE = isLocal
   ? `http://${window.location.hostname}:4000/api`
-  : 'https://biblioteca-cepim.onrender.com//api';
+  : 'https://biblioteca-cepim.onrender.com/api';
+
+const PORTAL_URL = isLocal
+  ? `http://${window.location.hostname}:3001`
+  : 'https://biblioteca-cepim-azure.vercel.app';
 
   let csrfTokenMem = null;
 
@@ -71,7 +75,7 @@ const API_BASE = isLocal
     return data;
   }
 
-  window.CepimApi = {
+ window.CepimApi = {
     API_BASE,
     PORTAL_URL,
     ensureCsrfToken,
