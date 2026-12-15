@@ -7,7 +7,7 @@ dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().min(1).max(65535).default(4000),
-  HOST: z.string().min(1).default('127.0.0.1'),
+HOST: z.string().min(1).default('0.0.0.0'),
   TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),
   FORCE_HTTPS: z
     .string()
