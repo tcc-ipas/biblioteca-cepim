@@ -1,6 +1,11 @@
 (function () {
-  const host = window.location.hostname === 'localhost' ? 'localhost' : '127.0.0.1';
-  const API_BASE = `http://${host}:4000/api`;
+  const isLocal =
+  window.location.hostname === 'localhost' ||
+  window.location.hostname === '127.0.0.1';
+
+const API_BASE = isLocal
+  ? `http://${window.location.hostname}:4000/api`
+  : 'https://biblioteca-cepim.onrender.com//api';
 
   let csrfTokenMem = null;
 
