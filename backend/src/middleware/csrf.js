@@ -5,10 +5,11 @@ const CSRF_COOKIE_NAME = 'cepim_csrf_secret';
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 function getCookieOptions() {
+  const isSecure = Boolean(env.isProd || env.FORCE_HTTPS);
   const opts = {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: env.isProd || env.FORCE_HTTPS,
+    sameSite: isSecure ? 'none' : 'lax',
+    secure: isSecure,
     path: '/',
     maxAge: 24 * 60 * 60 * 1000,
   };
