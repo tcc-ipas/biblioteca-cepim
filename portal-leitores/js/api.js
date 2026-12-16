@@ -1,15 +1,11 @@
 (function () {
   const isLocal =
-  window.location.hostname === 'localhost' ||
-  window.location.hostname === '127.0.0.1';
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1';
 
-const API_BASE = isLocal
-  ? `http://${window.location.hostname}:4000/api`
-  : 'https://biblioteca-cepim.onrender.com/api';
-
-const GESTAO_URL = isLocal
-  ? `http://${window.location.hostname}:3002`
-  : 'https://portal-leitores.vercel.app/.vercel.app';
+  const API_BASE = isLocal
+    ? `http://${window.location.hostname}:4000/api`
+    : 'https://biblioteca-cepim.onrender.com/api';
 
   let csrfTokenMem = null;
 

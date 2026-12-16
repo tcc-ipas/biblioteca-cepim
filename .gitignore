@@ -9,8 +9,34 @@ node_modules/
 npm-debug.log*
 *.log
 
-# Uploads locais
-backend/uploads/
+# Uploads locais (preserva as 24 capas iniciais do acervo)
+backend/uploads/*
+!backend/uploads/covers/
+backend/uploads/covers/*
+!backend/uploads/covers/1984.jpg
+!backend/uploads/covers/americanah.jpg
+!backend/uploads/covers/arquitetura-limpa.jpg
+!backend/uploads/covers/bom-dia-camaradas.jpg
+!backend/uploads/covers/codigo-limpo.jpg
+!backend/uploads/covers/dom-casmurro.jpg
+!backend/uploads/covers/geracao-utopia.jpg
+!backend/uploads/covers/hibisco-roxo.jpg
+!backend/uploads/covers/ia-abordagem-moderna.jpg
+!backend/uploads/covers/livro-desassossego.jpg
+!backend/uploads/covers/mayombe.jpg
+!backend/uploads/covers/mestre-tamoda.jpg
+!backend/uploads/covers/o-principezinho.jpg
+!backend/uploads/covers/os-transparentes.jpg
+!backend/uploads/covers/pedagogia-autonomia.jpg
+!backend/uploads/covers/pedagogia-oprimido.jpg
+!backend/uploads/covers/poncia-vicencio.jpg
+!backend/uploads/covers/sagrada-esperanca.jpg
+!backend/uploads/covers/sapiens.jpg
+!backend/uploads/covers/teoria-esquecimento.jpg
+!backend/uploads/covers/terra-sonambula.jpg
+!backend/uploads/covers/ultimo-voo-flamingo.jpg
+!backend/uploads/covers/vendedor-passados.jpg
+!backend/uploads/covers/yaka.jpg
 
 # Sistema
 .DS_Store

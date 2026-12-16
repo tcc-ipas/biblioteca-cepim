@@ -23,14 +23,17 @@ function getCookieNames(portal) {
   };
 }
 
-function cookieBaseOptions(maxAgeMs) {
+function buildCookieOptions(maxAgeMs) {
+  const isSecure = Boolean(env.isProd || env.FORCE_HTTPS);
   const opts = {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: env.isProd || env.FORCE_HTTPS,
+    sameSite: isSecure ? 'none' : 'lax',
+    secure: isSecure,
     path: '/',
-    maxAge: maxAgeMs,
   };
+  if (maxAgeMs !== undefined) {
+    opts.maxAge = maxAgeMs;
+  }
   if (env.COOKIE_DOMAIN) {
     opts.domain = env.COOKIE_DOMAIN;
   }
@@ -56,21 +59,13 @@ function signAccessToken(user) {
 
 function setAuthCookies(res, accessToken, refreshToken, portal = 'leitores') {
   const { accessCookie, refreshCookie } = getCookieNames(portal);
-  res.cookie(accessCookie, accessToken, cookieBaseOptions(15 * 60 * 1000));
-  res.cookie(refreshCookie, refreshToken, cookieBaseOptions(7 * 24 * 60 * 60 * 1000));
+  res.cookie(accessCookie, accessToken, buildCookieOptions(15 * 60 * 1000));
+  res.cookie(refreshCookie, refreshToken, buildCookieOptions(7 * 24 * 60 * 60 * 1000));
 }
 
 function clearAuthCookies(res, portal = 'leitores') {
   const { accessCookie, refreshCookie } = getCookieNames(portal);
-  const clearOpts = {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: env.isProd || env.FORCE_HTTPS,
-    path: '/',
-  };
-  if (env.COOKIE_DOMAIN) {
-    clearOpts.domain = env.COOKIE_DOMAIN;
-  }
+  const clearOpts = buildCookieOptions();
   res.clearCookie(accessCookie, clearOpts);
   res.clearCookie(refreshCookie, clearOpts);
 }

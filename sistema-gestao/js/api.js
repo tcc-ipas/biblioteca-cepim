@@ -1,16 +1,15 @@
 (function () {
-  const host = window.location.hostname === 'localhost' ? 'localhost' : '127.0.0.1';
   const isLocal =
-  window.location.hostname === 'localhost' ||
-  window.location.hostname === '127.0.0.1';
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1';
 
-const API_BASE = isLocal
-  ? `http://${window.location.hostname}:4000/api`
-  : 'https://biblioteca-cepim.onrender.com/api';
+  const API_BASE = isLocal
+    ? `http://${window.location.hostname}:4000/api`
+    : 'https://biblioteca-cepim.onrender.com/api';
 
-const PORTAL_URL = isLocal
-  ? `http://${window.location.hostname}:3001`
-  : 'https://biblioteca-cepim-azure.vercel.app';
+  const PORTAL_URL = isLocal
+    ? `http://${window.location.hostname}:3002`
+    : 'https://portal-leitores.vercel.app';
 
   let csrfTokenMem = null;
 

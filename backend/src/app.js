@@ -75,6 +75,10 @@ function createApp() {
     })
   );
 
+  app.get('/', (req, res) => {
+    res.json({ status: 'ok', servico: 'biblioteca-cepim-api', health: '/api/health' });
+  });
+
   app.get('/api/health', (req, res) => {
     res.json({ status: 'ok', servico: 'biblioteca-cepim-api' });
   });
